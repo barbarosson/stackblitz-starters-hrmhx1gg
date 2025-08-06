@@ -1,0 +1,1327 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HizmetHemen.COM - Ev Temizliği Hizmeti</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #667eea;
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #667eea;
+            border: 2px solid #667eea;
+        }
+
+        .btn-secondary:hover {
+            background: #667eea;
+            color: white;
+        }
+
+        .hero {
+            padding: 120px 0 80px;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            bottom: -50px;
+            left: 0;
+            width: 100%;
+            height: 50px;
+            background: 
+                radial-gradient(circle 25px at 10% 50%, #FF6B6B, transparent 70%),
+                radial-gradient(circle 20px at 25% 50%, #4ECDC4, transparent 70%),
+                radial-gradient(circle 30px at 40% 50%, #FFE66D, transparent 70%),
+                radial-gradient(circle 22px at 55% 50%, #A8E6CF, transparent 70%),
+                radial-gradient(circle 28px at 70% 50%, #FF8B94, transparent 70%),
+                radial-gradient(circle 24px at 85% 50%, #B4A7D6, transparent 70%);
+            animation: balloonFloat 8s linear infinite;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        @keyframes balloonFloat {
+            0% {
+                transform: translateY(0px);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-120vh);
+                opacity: 0;
+            }
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -80px;
+            left: 0;
+            width: 100%;
+            height: 50px;
+            background: 
+                radial-gradient(circle 26px at 15% 50%, #FFD93D, transparent 70%),
+                radial-gradient(circle 21px at 35% 50%, #6BCF7F, transparent 70%),
+                radial-gradient(circle 29px at 60% 50%, #4D96FF, transparent 70%),
+                radial-gradient(circle 23px at 80% 50%, #FF9FF3, transparent 70%);
+            animation: balloonFloat2 10s linear infinite;
+            animation-delay: -3s;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        @keyframes balloonFloat2 {
+            0% {
+                transform: translateY(0px) translateX(10px);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-130vh) translateX(-10px);
+                opacity: 0;
+            }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 2rem;
+        }
+
+        .features {
+            background: white;
+            padding: 80px 0;
+            position: relative;
+        }
+
+        .features::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 100px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            clip-path: polygon(0 0, 100% 0, 100% 70%, 0 100%);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #333;
+            position: relative;
+            z-index: 1;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 4rem;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #333;
+        }
+
+        .how-it-works {
+            padding: 80px 0;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .step {
+            text-align: center;
+            position: relative;
+        }
+
+        .step-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+
+        .user-types {
+            padding: 80px 0;
+            background: white;
+        }
+
+        .user-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .user-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 3rem;
+            border-radius: 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .user-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+        }
+
+        .user-card h3 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .user-features {
+            list-style: none;
+            text-align: left;
+            margin: 2rem 0;
+        }
+
+        .user-features li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .user-features li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #4ade80;
+            font-weight: bold;
+        }
+
+        footer {
+            background: #1a1a2e;
+            color: white;
+            padding: 3rem 0 1rem;
+            text-align: center;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h4 {
+            margin-bottom: 1rem;
+            color: #667eea;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section a:hover {
+            color: #667eea;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.6);
+            backdrop-filter: blur(8px);
+            overflow-y: auto;
+        }
+
+        .modal-content {
+            background-color: white;
+            margin: 2% auto;
+            padding: 2rem;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .close:hover {
+            color: #667eea;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #e1e5e9;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .price-display {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin: 1rem 0;
+            text-align: center;
+            font-size: 1.2rem;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .price-display span {
+            font-size: 1.4rem;
+            font-weight: bold;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .user-cards {
+                grid-template-columns: 1fr;
+            }
+
+            .modal-content {
+                width: 95%;
+                margin: 1% auto;
+                padding: 1.5rem;
+                max-height: 95vh;
+            }
+
+            /* Mobile form adjustments */
+            .modal-content div[style*="grid-template-columns"] {
+                grid-template-columns: 1fr !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <div class="logo">HizmetHemen.COM</div>
+            <ul class="nav-links">
+                <li><a href="#anasayfa">Ana Sayfa</a></li>
+                <li><a href="#nasil-calisir">Nasıl Çalışır</a></li>
+                <li><a href="#hakkimizda">Hakkımızda</a></li>
+                <li><a href="#sss">SSS</a></li>
+                <li><a href="#iletisim">İletişim</a></li>
+            </ul>
+            <div class="auth-buttons">
+                <button class="btn btn-secondary" onclick="openModal('loginModal')">Giriş Yap</button>
+                <button class="btn btn-primary" onclick="openModal('registerModal')">Kayıt Ol</button>
+                <button class="btn btn-secondary" onclick="openModal('cleanerLoginModal')" style="margin-left: 1rem;">Temizlikçi Girişi</button>
+            </div>
+        </nav>
+    </header>
+
+    <section class="hero" id="anasayfa">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Temiz Ev, Mutlu Sen</h1>
+                <p>Profesyonel temizlik hizmeti bir tık uzağınızda. Güvenilir temizlikçilerle evinizi pırıl pırıl yapın.</p>
+                <div class="hero-buttons">
+                    <button class="btn btn-primary" onclick="openModal('serviceModal')">Hizmet Al</button>
+                    <button class="btn btn-secondary" onclick="openModal('providerModal')">Hizmet Ver</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="features">
+        <div class="container">
+            <h2 class="section-title">Neden HizmetHemen.COM?</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <span class="feature-icon">🛡️</span>
+                    <h3>Güvenilir Hizmet</h3>
+                    <p>Tüm temizlikçilerimiz kimlik kontrolünden geçer ve referansları teyit edilir.</p>
+                </div>
+                <div class="feature-card">
+                    <span class="feature-icon">💳</span>
+                    <h3>Güvenli Ödeme</h3>
+                    <p>Kredi kartı ve banka havalesi ile güvenli ödeme seçenekleri.</p>
+                </div>
+                <div class="feature-card">
+                    <span class="feature-icon">📱</span>
+                    <h3>Kolay Takip</h3>
+                    <p>Sipariş durumunuzu anlık olarak takip edin, bildirimlerle haberdar olun.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="how-it-works" id="nasil-calisir">
+        <div class="container">
+            <h2 class="section-title">Nasıl Çalışır?</h2>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Kayıt Ol</h3>
+                    <p>Sosyal medya hesabınız ile hızlıca kayıt olun</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>Hizmet Seç</h3>
+                    <p>Temizlik türünüzü ve saatinizi seçin</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Ödeme Yapın</h3>
+                    <p>Güvenli ödeme sistemi ile işleminizi tamamlayın</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <h3>Hizmet Alın</h3>
+                    <p>Profesyonel temizlikçimiz evinize gelsin</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="iletisim">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>HizmetHemen.COM</h4>
+                    <p>Güvenilir ev temizliği hizmeti platformu</p>
+                    <p>📧 info@hizmethemen.com</p>
+                    <p>📱 0850 XXX XX XX</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Hizmetler</h4>
+                    <ul>
+                        <li><a href="#">Ofis Temizliği</a></li>
+                        <li><a href="#">Ev Temizliği</a></li>
+                        <li><a href="#">İnşaat Sonrası</a></li>
+                        <li><a href="#">Fiyat Listesi</a></li>
+                    </ul>
+                </div>
+            </div>
+            <p>&copy; 2025 HizmetHemen.COM. Tüm hakları saklıdır.</p>
+        </div>
+    </footer>
+
+    <!-- Service Modal -->
+    <div id="serviceModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('serviceModal')">&times;</span>
+            <h2>🏠 Temizlik Hizmeti Al</h2>
+            <form>
+                <div class="form-group">
+                    <label>Temizlik Türü:</label>
+                    <select required id="serviceType">
+                        <option value="">Seçiniz</option>
+                        <option value="ofis">Ofis Temizliği</option>
+                        <option value="genel">Genel Ev Temizliği</option>
+                        <option value="bos">Boş Ev Temizliği</option>
+                        <option value="insaat">İnşaat Sonrası Ev Temizliği</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Tarih ve Saat:</label>
+                    <input type="datetime-local" required>
+                </div>
+                <div class="form-group">
+                    <label>Kaç Saat:</label>
+                    <select required id="hoursSelect">
+                        <option value="">Seçiniz</option>
+                        <option value="4" data-price="2500">4 Saat - 2.500 TL</option>
+                        <option value="5" data-price="2800">5 Saat - 2.800 TL</option>
+                        <option value="6" data-price="3100">6 Saat - 3.100 TL</option>
+                        <option value="7" data-price="3400">7 Saat - 3.400 TL</option>
+                        <option value="8" data-price="3700">8 Saat - 3.700 TL</option>
+                        <option value="9" data-price="4000">9 Saat - 4.000 TL</option>
+                        <option value="10" data-price="4300">10 Saat - 4.300 TL</option>
+                        <option value="11" data-price="4600">11 Saat - 4.600 TL</option>
+                        <option value="12" data-price="4900">12 Saat - 4.900 TL</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Adres:</label>
+                    <textarea required placeholder="Tam adresinizi yazın..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Özel Notlar:</label>
+                    <textarea placeholder="Temizlikçi ile paylaşılacak özel istekleriniz..."></textarea>
+                </div>
+                <div class="price-display">
+                    <strong>Toplam Tutar: <span id="totalPrice">0 TL</span></strong>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Hizmet Al</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('loginModal')">&times;</span>
+            <h2>Giriş Yap</h2>
+            
+            <!-- Social Login Buttons -->
+            <div style="display: flex; gap: 1rem; margin-bottom: 1rem;">
+                <button onclick="loginWithGoogle()" style="flex: 1; padding: 0.75rem; border: none; border-radius: 8px; cursor: pointer; font-weight: 600; background: #db4437; color: white;">
+                    Google ile Giriş
+                </button>
+                <button onclick="loginWithFacebook()" style="flex: 1; padding: 0.75rem; border: none; border-radius: 8px; cursor: pointer; font-weight: 600; background: #4267B2; color: white;">
+                    Facebook ile Giriş
+                </button>
+            </div>
+            
+            <div style="display: flex; gap: 1rem; margin-bottom: 1.5rem;">
+                <button onclick="loginWithApple()" style="flex: 1; padding: 0.75rem; border: none; border-radius: 8px; cursor: pointer; font-weight: 600; background: #000; color: white;">
+                    Apple ile Giriş
+                </button>
+                <button onclick="loginWithTwitter()" style="flex: 1; padding: 0.75rem; border: none; border-radius: 8px; cursor: pointer; font-weight: 600; background: #1DA1F2; color: white;">
+                    Twitter ile Giriş
+                </button>
+            </div>
+            
+            <div style="text-align: center; margin: 1rem 0; color: #666;">veya</div>
+            
+            <form>
+                <div class="form-group">
+                    <label>E-posta:</label>
+                    <input type="email" required>
+                </div>
+                <div class="form-group">
+                    <label>Şifre:</label>
+                    <input type="password" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Giriş Yap</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div id="registerModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('registerModal')">&times;</span>
+            <h2>Kayıt Ol</h2>
+            
+            <!-- Social Login Buttons -->
+            <div style="display: flex; gap: 1rem; margin-bottom: 1rem;">
+                <button onclick="registerWithGoogle()" style="flex: 1; padding: 0.75rem; border: none; border-radius: 8px; cursor: pointer; font-weight: 600; background: #db4437; color: white;">
+                    Google ile Kayıt
+                </button>
+                <button onclick="registerWithFacebook()" style="flex: 1; padding: 0.75rem; border: none; border-radius: 8px; cursor: pointer; font-weight: 600; background: #4267B2; color: white;">
+                    Facebook ile Kayıt
+                </button>
+            </div>
+            
+            <div style="display: flex; gap: 1rem; margin-bottom: 1.5rem;">
+                <button onclick="registerWithApple()" style="flex: 1; padding: 0.75rem; border: none; border-radius: 8px; cursor: pointer; font-weight: 600; background: #000; color: white;">
+                    Apple ile Kayıt
+                </button>
+                <button onclick="registerWithTwitter()" style="flex: 1; padding: 0.75rem; border: none; border-radius: 8px; cursor: pointer; font-weight: 600; background: #1DA1F2; color: white;">
+                    Twitter ile Kayıt
+                </button>
+            </div>
+            
+            <div style="text-align: center; margin: 1rem 0; color: #666;">veya</div>
+            
+            <form>
+                <div class="form-group">
+                    <label>Ad Soyad:</label>
+                    <input type="text" required>
+                </div>
+                <div class="form-group">
+                    <label>E-posta:</label>
+                    <input type="email" required>
+                </div>
+                <div class="form-group">
+                    <label>Telefon:</label>
+                    <input type="tel" required placeholder="0XXX XXX XX XX">
+                </div>
+                <div class="form-group">
+                    <label>Şifre:</label>
+                    <input type="password" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Kayıt Ol</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Cleaner Login Modal -->
+    <div id="cleanerLoginModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('cleanerLoginModal')">&times;</span>
+            <h2>🧹 Temizlikçi Girişi</h2>
+            
+            <form>
+                <div class="form-group">
+                    <label>E-posta:</label>
+                    <input type="email" required placeholder="temizlikci@email.com">
+                </div>
+                <div class="form-group">
+                    <label>Şifre:</label>
+                    <input type="password" required>
+                </div>
+                <div class="form-group">
+                    <label>Temizlikçi ID:</label>
+                    <input type="text" required placeholder="Sistem tarafından verilen ID numaranız">
+                </div>
+                <div style="background: #f8f9fa; padding: 1rem; border-radius: 8px; margin: 1rem 0; font-size: 0.9rem; color: #666;">
+                    <strong>📌 Not:</strong> Bu panel sadece onaylanmış temizlikçiler içindir. 
+                    Başvurunuz onaylandıktan sonra size verilen ID ile giriş yapabilirsiniz.
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Temizlikçi Paneli Giriş</button>
+            </form>
+            
+            <div style="text-align: center; margin-top: 1rem;">
+                <button onclick="openModal('providerModal'); closeModal('cleanerLoginModal');" style="background: none; border: none; color: #667eea; text-decoration: underline; cursor: pointer; font-size: 0.9rem;">
+                    Henüz temizlikçi değil misiniz? Detaylı başvuru yapın
+                </button>
+            </div>
+        </div>
+    </div>
+    <!-- Provider Modal -->
+    <div id="providerModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('providerModal')">&times;</span>
+            <h2>🧹 Temizlikçi Başvurusu</h2>
+            
+            <div style="background: #e3f2fd; padding: 1rem; border-radius: 8px; margin-bottom: 1.5rem; font-size: 0.9rem; color: #1565c0;">
+                <strong>📋 Detaylı Başvuru Formu</strong><br>
+                Lütfen tüm bilgileri eksiksiz doldurun. Başvurunuz incelenip onaylandıktan sonra Temizlikçi ID'niz e-mail ile gönderilecektir.
+            </div>
+            
+            <form>
+                <!-- KİŞİSEL BİLGİLER -->
+                <div style="background: #f8f9fa; padding: 1rem; border-radius: 8px; margin-bottom: 1rem;">
+                    <h4 style="margin-bottom: 1rem; color: #495057;">👤 Kişisel Bilgiler</h4>
+                    
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                        <div class="form-group">
+                            <label>Ad:</label>
+                            <input type="text" required placeholder="Adınız">
+                        </div>
+                        <div class="form-group">
+                            <label>Soyad:</label>
+                            <input type="text" required placeholder="Soyadınız">
+                        </div>
+                    </div>
+                    
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                        <div class="form-group">
+                            <label>TC Kimlik No:</label>
+                            <input type="text" required placeholder="11 haneli TC kimlik numaranız" maxlength="11">
+                        </div>
+                        <div class="form-group">
+                            <label>Doğum Tarihi:</label>
+                            <input type="date" required>
+                        </div>
+                    </div>
+                    
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                        <div class="form-group">
+                            <label>Cinsiyet:</label>
+                            <select required>
+                                <option value="">Seçin</option>
+                                <option value="kadin">Kadın</option>
+                                <option value="erkek">Erkek</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Medeni Hal:</label>
+                            <select required>
+                                <option value="">Seçin</option>
+                                <option value="bekar">Bekar</option>
+                                <option value="evli">Evli</option>
+                                <option value="bosanmis">Boşanmış</option>
+                                <option value="dul">Dul</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                        <div class="form-group">
+                            <label>Çocuk Sayısı:</label>
+                            <select required>
+                                <option value="">Seçin</option>
+                                <option value="0">Çocuğum yok</option>
+                                <option value="1">1 çocuk</option>
+                                <option value="2">2 çocuk</option>
+                                <option value="3">3 çocuk</option>
+                                <option value="4+">4+ çocuk</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Yaş:</label>
+                            <input type="number" required placeholder="Yaşınız" min="18" max="70">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Anne Adı:</label>
+                        <input type="text" required placeholder="Anne adınız">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Baba Adı:</label>
+                        <input type="text" required placeholder="Baba adınız">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Doğum Yeri:</label>
+                        <input type="text" required placeholder="Doğduğunuz il/ilçe">
+                    </div>
+                </div>
+
+                <!-- İLETİŞİM BİLGİLERİ -->
+                <div style="background: #e8f5e8; padding: 1rem; border-radius: 8px; margin-bottom: 1rem;">
+                    <h4 style="margin-bottom: 1rem; color: #495057;">📞 İletişim Bilgileri</h4>
+                    
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                        <div class="form-group">
+                            <label>Cep Telefonu:</label>
+                            <input type="tel" required placeholder="0XXX XXX XX XX">
+                        </div>
+                        <div class="form-group">
+                            <label>Ev Telefonu (Opsiyonel):</label>
+                            <input type="tel" placeholder="0XXX XXX XX XX">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>E-posta:</label>
+                        <input type="email" required placeholder="email@example.com">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>WhatsApp Numarası:</label>
+                        <input type="tel" required placeholder="0XXX XXX XX XX (İş bildirimleri için)">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Ev Adresi:</label>
+                        <textarea required placeholder="Tam ev adresinizi yazın..." rows="3"></textarea>
+                    </div>
+                    
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                        <div class="form-group">
+                            <label>İkamet İl:</label>
+                            <select required>
+                                <option value="">Seçin</option>
+                                <option value="istanbul">İstanbul</option>
+                                <option value="ankara">Ankara</option>
+                                <option value="izmir">İzmir</option>
+                                <option value="bursa">Bursa</option>
+                                <option value="antalya">Antalya</option>
+                                <option value="diger">Diğer</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>İkamet İlçe:</label>
+                            <input type="text" required placeholder="İlçe adı">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SAĞLIK VE FİZİKSEL DURUM -->
+                <div style="background: #ffeaa7; padding: 1rem; border-radius: 8px; margin-bottom: 1rem;">
+                    <h4 style="margin-bottom: 1rem; color: #495057;">🏥 Sağlık ve Fiziksel Durum</h4>
+                    
+                    <div class="form-group">
+                        <label>Genel Sağlık Durumu:</label>
+                        <select required>
+                            <option value="">Seçin</option>
+                            <option value="cok-iyi">Çok İyi</option>
+                            <option value="iyi">İyi</option>
+                            <option value="orta">Orta</option>
+                            <option value="zayif">Zayıf</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Kronik Hastalık:</label>
+                        <div style="display: flex; gap: 1rem; margin-top: 0.5rem;">
+                            <label style="display: flex; align-items: center; font-weight: normal;">
+                                <input type="radio" name="kronik" value="yok" required style="margin-right: 0.5rem;"> Yok
+                            </label>
+                            <label style="display: flex; align-items: center; font-weight: normal;">
+                                <input type="radio" name="kronik" value="var" required style="margin-right: 0.5rem;"> Var
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Kronik Hastalık Detayı (Varsa):</label>
+                        <textarea placeholder="Hangi hastalık, tedavi durumu vb."></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Fiziksel Kısıtlama:</label>
+                        <div style="display: flex; gap: 1rem; margin-top: 0.5rem;">
+                            <label style="display: flex; align-items: center; font-weight: normal;">
+                                <input type="radio" name="kisitlama" value="yok" required style="margin-right: 0.5rem;"> Yok
+                            </label>
+                            <label style="display: flex; align-items: center; font-weight: normal;">
+                                <input type="radio" name="kisitlama" value="var" required style="margin-right: 0.5rem;"> Var
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Fiziksel Kısıtlama Detayı (Varsa):</label>
+                        <textarea placeholder="Hangi kısıtlama, ne kadar etkiliyor vb."></textarea>
+                    </div>
+                    
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                        <div class="form-group">
+                            <label>Boy (cm):</label>
+                            <input type="number" required placeholder="160" min="140" max="200">
+                        </div>
+                        <div class="form-group">
+                            <label>Kilo (kg):</label>
+                            <input type="number" required placeholder="65" min="40" max="150">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- EĞİTİM VE DENEYIM -->
+                <div style="background: #dda0dd; padding: 1rem; border-radius: 8px; margin-bottom: 1rem;">
+                    <h4 style="margin-bottom: 1rem; color: #495057;">🎓 Eğitim ve İş Deneyimi</h4>
+                    
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                        <div class="form-group">
+                            <label>Eğitim Durumu:</label>
+                            <select required>
+                                <option value="">Seçin</option>
+                                <option value="okur-yazar-degil">Okur Yazar Değil</option>
+                                <option value="okur-yazar">Okur Yazar</option>
+                                <option value="ilkokul">İlkokul</option>
+                                <option value="ortaokul">Ortaokul</option>
+                                <option value="lise">Lise</option>
+                                <option value="meslek-lisesi">Meslek Lisesi</option>
+                                <option value="on-lisans">Ön Lisans</option>
+                                <option value="lisans">Lisans</option>
+                                <option value="lisans-ustu">Lisans Üstü</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Meslek/Branş (Varsa):</label>
+                            <input type="text" placeholder="Okuduğunuz bölüm/meslek">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Temizlik Deneyimi:</label>
+                        <select required>
+                            <option value="">Seçin</option>
+                            <option value="hic-yok">Hiç Yok</option>
+                            <option value="0-6-ay">0-6 Ay</option>
+                            <option value="6-12-ay">6-12 Ay</option>
+                            <option value="1-2-yil">1-2 Yıl</option>
+                            <option value="2-5-yil">2-5 Yıl</option>
+                            <option value="5-10-yil">5-10 Yıl</option>
+                            <option value="10+-yil">10+ Yıl</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>İş Deneyimi Detayı:</label>
+                        <textarea required placeholder="Hangi firmalarda, ne kadar süre, hangi tip temizlik işleri yaptınız..." rows="4"></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Referans Kişiler:</label>
+                        <textarea required placeholder="En az 2 referans kişi: İsim, telefon, ne kadar süre birlikte çalıştınız..." rows="3"></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Özel Yetenekler:</label>
+                        <div style="display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 0.5rem;">
+                            <label style="display: flex; align-items: center; font-weight: normal;">
+                                <input type="checkbox" value="cam-temizligi" style="margin-right: 0.5rem;"> Cam Temizliği
+                            </label>
+                            <label style="display: flex; align-items: center; font-weight: normal;">
+                                <input type="checkbox" value="halı-temizligi" style="margin-right: 0.5rem;"> Halı Temizliği
+                            </label>
+                            <label style="display: flex; align-items: center; font-weight: normal;">
+                                <input type="checkbox" value="mutfak-organizasyonu" style="margin-right: 0.5rem;"> Mutfak Organizasyonu
+                            </label>
+                            <label style="display: flex; align-items: center; font-weight: normal;">
+                                <input type="checkbox" value="ütü-ise" style="margin-right: 0.5rem;"> Ütü İşe
+                            </label>
+                            <label style="display: flex; align-items: center; font-weight: normal;">
+                                <input type="checkbox" value="yemek-yapma" style="margin-right: 0.5rem;"> Yemek Yapma
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ÇALIŞMA KOŞULLARI -->
+                <div style="background: #a8e6cf; padding: 1rem; border-radius: 8px; margin-bottom: 1rem;">
+                    <h4 style="margin-bottom: 1rem; color: #495057;">💼 Çalışma Koşulları ve Tercihleri</h4>
+                    
+                    <div class="form-group">
+                        <label>Hizmet Bölgesi:</label>
+                        <select required>
+                            <option value="">Seçin</option>
+                            <option value="istanbul-avrupa">İstanbul - Avrupa Yakası</option>
+                            <option value="istanbul-anadolu">İstanbul - Anadolu Yakası</option>
+                            <option value="ankara">Ankara</option>
+                            <option value="izmir">İzmir</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Çalışma Saatleri:</label>
+                        <div style="display: flex; gap: 1rem; margin-top: 0.5rem;">
+                            <label style="display: flex; align-items: center; font-weight: normal;">
+                                <input type="checkbox" value="sabah" style="margin-right: 0.5rem;"> Sabah (08:00-12:00)
+                            </label>
+                            <label style="display: flex; align-items: center; font-weight: normal;">
+                                <input type="checkbox" value="oglen" style="margin-right: 0.5rem;"> Öğlen (12:00-17:00)
+                            </label>
+                            <label style="display: flex; align-items: center; font-weight: normal;">
+                                <input type="checkbox" value="aksam" style="margin-right: 0.5rem;"> Akşam (17:00-21:00)
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Çalışabileceğiniz Günler:</label>
+                        <div style="display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 0.5rem;">
+                            <label style="display: flex; align-items: center; font-weight: normal;">
+                                <input type="checkbox" value="pazartesi" style="margin-right: 0.5rem;"> Pazartesi
+                            </label>
+                            <label style="display: flex; align-items: center; font-weight: normal;">
+                                <input type="checkbox" value="sali" style="margin-right: 0.5rem;"> Salı
+                            </label>
+                            <label style="display: flex; align-items: center; font-weight: normal;">
+                                <input type="checkbox" value="carsamba" style="margin-right: 0.5rem;"> Çarşamba
+                            </label>
+                            <label style="display: flex; align-items: center; font-weight: normal;">
+                                <input type="checkbox" value="persembe" style="margin-right: 0.5rem;"> Perşembe
+                            </label>
+                            <label style="display: flex; align-items: center; font-weight: normal;">
+                                <input type="checkbox" value="cuma" style="margin-right: 0.5rem;"> Cuma
+                            </label>
+                            <label style="display: flex; align-items: center; font-weight: normal;">
+                                <input type="checkbox" value="cumartesi" style="margin-right: 0.5rem;"> Cumartesi
+                            </label>
+                            <label style="display: flex; align-items: center; font-weight: normal;">
+                                <input type="checkbox" value="pazar" style="margin-right: 0.5rem;"> Pazar
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                        <div class="form-group">
+                            <label>Ulaşım İmkanı:</label>
+                            <select required>
+                                <option value="">Seçin</option>
+                                <option value="toplu-tasima">Toplu Taşıma</option>
+                                <option value="ozel-arac">Özel Araç</option>
+                                <option value="motorsiklet">Motorsiklet</option>
+                                <option value="bisiklet">Bisiklet</option>
+                                <option value="yuruyus">Yürüyüş Mesafesi</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Maksimum Çalışma Mesafesi:</label>
+                            <select required>
+                                <option value="">Seçin</option>
+                                <option value="5km">5 km</option>
+                                <option value="10km">10 km</option>
+                                <option value="15km">15 km</option>
+                                <option value="20km">20 km</option>
+                                <option value="25km+">25+ km</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Referans Kodu (Opsiyonel):</label>
+                        <input type="text" placeholder="Mevcut temizlikçinin referans kodu">
+                    </div>
+                </div>
+
+                <!-- EK BİLGİLER -->
+                <div style="background: #ffb3ba; padding: 1rem; border-radius: 8px; margin-bottom: 1rem;">
+                    <h4 style="margin-bottom: 1rem; color: #495057;">📝 Ek Bilgiler</h4>
+                    
+                    <div class="form-group">
+                        <label>Neden temizlik işi yapmak istiyorsunuz?</label>
+                        <textarea required placeholder="Motivasyonunuzu, hedeflerinizi yazın..." rows="3"></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Özel Durumlar/Kısıtlamalar:</label>
+                        <textarea placeholder="Çocuk bakımı, yaşlı bakımı, sağlık durumu vb." rows="3"></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Acil Durum İletişim:</label>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 0.5rem;">
+                            <input type="text" required placeholder="Acil durumda aranacak kişi">
+                            <input type="tel" required placeholder="Acil durum telefon numarası">
+                        </div>
+                    </div>
+                </div>
+                
+                <div style="display: flex; align-items: flex-start; margin: 1.5rem 0;">
+                    <input type="checkbox" required style="margin-right: 0.5rem; margin-top: 0.25rem;">
+                    <label style="font-size: 0.9rem; line-height: 1.4;">
+                        <strong>Şartlar ve Koşulları</strong> kabul ediyorum. Verdiğim bilgilerin doğru olduğunu, 
+                        gerektiğinde belge ibraz edeceğimi taahhüt ederim. Başvurum onaylandığında platform kurallarına uyacağımı beyan ederim.
+                    </label>
+                </div>
+                
+                <div style="background: #fff3cd; padding: 1rem; border-radius: 8px; margin: 1rem 0; font-size: 0.9rem; color: #856404;">
+                    <strong>⚠️ Değerlendirme Süreci:</strong><br>
+                    • Başvurunuz 3-5 iş günü içinde incelenecektir<br>
+                    • Referanslarınız teyit edilecektir<br>
+                    • Gerektiğinde ek belge talep edilebilir<br>
+                    • Onay sonrası Temizlikçi ID'niz e-mail ile gönderilecektir<br>
+                    • WhatsApp bölgesel gruplarına dahil edileceksiniz
+                </div>
+                
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Detaylı Başvuru Gönder</button>
+            </form>
+        </div>
+    </div>">
+                    <label>Özel Durumlar/Notlar:</label>
+                    <textarea placeholder="Sağlık durumu, ulaşım imkanları, özel istekler vb." rows="3"></textarea>
+                </div>
+                
+                <div style="display: flex; align-items: flex-start; margin: 1.5rem 0;">
+                    <input type="checkbox" required style="margin-right: 0.5rem; margin-top: 0.25rem;">
+                    <label style="font-size: 0.9rem; line-height: 1.4;">
+                        <strong>Şartlar ve Koşulları</strong> kabul ediyorum. Verdiğim bilgilerin doğru olduğunu, 
+                        gerektiğinde belge ibraz edeceğimi taahhüt ederim. Başvurum onaylandığında platform kurallarına uyacağımı beyan ederim.
+                    </label>
+                </div>
+                
+                <div style="background: #fff3cd; padding: 1rem; border-radius: 8px; margin: 1rem 0; font-size: 0.9rem; color: #856404;">
+                    <strong>⚠️ Değerlendirme Süreci:</strong><br>
+                    • Başvurunuz 3-5 iş günü içinde incelenecektir<br>
+                    • Referanslarınız teyit edilecektir<br>
+                    • Onay sonrası Temizlikçi ID'niz e-mail ile gönderilecektir<br>
+                    • WhatsApp bölgesel gruplarına dahil edileceksiniz
+                </div>
+                
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Detaylı Başvuru Gönder</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function openModal(modalId) {
+            document.getElementById(modalId).style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        window.onclick = function(event) {
+            const modals = document.querySelectorAll('.modal');
+            modals.forEach(modal => {
+                if (event.target === modal) {
+                    modal.style.display = 'none';
+                    document.body.style.overflow = 'auto';
+                }
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const hoursSelect = document.getElementById('hoursSelect');
+            const totalPriceSpan = document.getElementById('totalPrice');
+            
+            if (hoursSelect && totalPriceSpan) {
+                hoursSelect.addEventListener('change', function() {
+                    const selectedOption = this.options[this.selectedIndex];
+                    const price = selectedOption.getAttribute('data-price');
+                    if (price) {
+                        totalPriceSpan.textContent = parseInt(price).toLocaleString('tr-TR') + ' TL';
+                    } else {
+                        totalPriceSpan.textContent = '0 TL';
+                    }
+                });
+            }
+
+            document.querySelectorAll('form').forEach(form => {
+                form.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    alert('Form gönderildi! En kısa sürede sizinle iletişime geçilecektir.');
+                    const modal = form.closest('.modal');
+                    if (modal) {
+                        modal.style.display = 'none';
+                        document.body.style.overflow = 'auto';
+                    }
+                    form.reset();
+                    if (totalPriceSpan) totalPriceSpan.textContent = '0 TL';
+                });
+            });
+        });
+
+        // Social Media Login Functions
+        function loginWithGoogle() {
+            alert('Google ile giriş yapılıyor... (API entegrasyonu gerekli)');
+        }
+        
+        function loginWithFacebook() {
+            alert('Facebook ile giriş yapılıyor... (API entegrasyonu gerekli)');
+        }
+        
+        function loginWithApple() {
+            alert('Apple ile giriş yapılıyor... (API entegrasyonu gerekli)');
+        }
+        
+        function loginWithTwitter() {
+            alert('Twitter ile giriş yapılıyor... (API entegrasyonu gerekli)');
+        }
+
+        // Register Functions
+        function registerWithGoogle() {
+            alert('Google ile kayıt olunuyor... (API entegrasyonu gerekli)');
+        }
+        
+        function registerWithFacebook() {
+            alert('Facebook ile kayıt olunuyor... (API entegrasyonu gerekli)');
+        }
+        
+        function registerWithApple() {
+            alert('Apple ile kayıt olunuyor... (API entegrasyonu gerekli)');
+        }
+        
+        function registerWithTwitter() {
+            alert('Twitter ile kayıt olunuyor... (API entegrasyonu gerekli)');
+        }
+
+        // Cleaner Login Functions
+        function cleanerLoginWithGoogle() {
+            alert('Temizlikçi Google girişi... (API entegrasyonu gerekli)');
+        }
+        
+        function cleanerLoginWithFacebook() {
+            alert('Temizlikçi Facebook girişi... (API entegrasyonu gerekli)');
+        }
+        
+        function cleanerLoginWithApple() {
+            alert('Temizlikçi Apple girişi... (API entegrasyonu gerekli)');
+        }
+        
+        function cleanerLoginWithTwitter() {
+            alert('Temizlikçi Twitter girişi... (API entegrasyonu gerekli)');
+        }
+
+        // Provider Register Functions
+        function providerRegisterWithGoogle() {
+            alert('Temizlikçi Google kayıt... (API entegrasyonu gerekli)');
+        }
+        
+        function providerRegisterWithFacebook() {
+            alert('Temizlikçi Facebook kayıt... (API entegrasyonu gerekli)');
+        }
+    </script>
+</body>
+</html> 

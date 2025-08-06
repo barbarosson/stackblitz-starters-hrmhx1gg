@@ -1,0 +1,280 @@
+/* --- TEMEL AYARLAR VE DEĞİŞKENLER --- */
+:root {
+  --primary-color: #007bff;
+  --primary-hover: #0056b3;
+  --background-color: #f8f9fa;
+  --surface-color: #ffffff;
+  --text-color: #212529;
+  --border-color: #dee2e6;
+  --font-family: 'Poppins', sans-serif;
+  --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  --border-radius: 8px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-family);
+  background-color: var(--background-color);
+  color: var(--text-color);
+  line-height: 1.6;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* --- HEADER --- */
+.header {
+  background-color: var(--surface-color);
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+  padding: 1rem 0;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.header .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text-color);
+  text-decoration: none;
+}
+
+.main-nav ul {
+  list-style: none;
+  display: flex;
+  gap: 2rem;
+}
+
+.main-nav a {
+  color: var(--text-color);
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.main-nav a:hover {
+  color: var(--primary-color);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.icon-btn {
+  background: none;
+  border: none;
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+
+.cart-count {
+  background-color: var(--primary-color);
+  color: var(--surface-color);
+  font-size: 0.7rem;
+  padding: 2px 5px;
+  border-radius: 50%;
+  position: relative;
+  top: -10px;
+  right: 5px;
+}
+
+.mobile-menu-toggle {
+  display: none;
+  font-size: 1.5rem;
+}
+
+/* --- HERO BÖLÜMÜ --- */
+.hero {
+  background: linear-gradient(to right, #007bff, #0056b3);
+  color: var(--surface-color);
+  padding: 5rem 0;
+  text-align: center;
+}
+
+.hero h1 {
+  font-size: 2.8rem;
+  margin-bottom: 1rem;
+}
+
+.hero p {
+  font-size: 1.2rem;
+  margin-bottom: 2rem;
+  opacity: 0.9;
+}
+
+/* --- BUTONLAR --- */
+.btn {
+  padding: 12px 28px;
+  border-radius: var(--border-radius);
+  font-weight: 700;
+  cursor: pointer;
+  border: none;
+  text-decoration: none;
+  display: inline-block;
+  transition: all 0.3s;
+}
+
+.btn-primary {
+  background-color: var(--surface-color);
+  color: var(--primary-color);
+}
+.btn-primary:hover {
+  background-color: #e9ecef;
+}
+
+.btn-secondary {
+  background-color: var(--primary-color);
+  color: var(--surface-color);
+  width: 100%;
+}
+.btn-secondary:hover {
+  background-color: var(--primary-hover);
+  transform: translateY(-2px);
+}
+
+/* --- ÜRÜNLER --- */
+.products {
+  padding: 4rem 0;
+}
+
+.products h2 {
+  text-align: center;
+  font-size: 2.2rem;
+  margin-bottom: 3rem;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 2rem;
+}
+
+.product-card {
+  background-color: var(--surface-color);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow);
+  transition: transform 0.3s, box-shadow 0.3s;
+  display: flex;
+  flex-direction: column;
+}
+.product-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+}
+
+.product-card img {
+  border-top-left-radius: var(--border-radius);
+  border-top-right-radius: var(--border-radius);
+  height: 220px;
+  object-fit: cover;
+}
+
+.card-content {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1; /* Kart içeriğinin esnemesini sağlar */
+}
+
+.card-content h3 {
+  font-size: 1.1rem;
+  margin-bottom: 0.5rem;
+  flex-grow: 1; /* Başlığın kalan boşluğu doldurmasını sağlar */
+}
+
+.card-content .price {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--primary-color);
+  margin-bottom: 1rem;
+}
+
+/* --- FOOTER --- */
+.footer {
+  background-color: #343a40;
+  color: var(--background-color);
+  padding: 2.5rem 0;
+  margin-top: 2rem;
+}
+
+.footer .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.footer-links a {
+  color: var(--background-color);
+  text-decoration: none;
+  margin-left: 1.5rem;
+  transition: color 0.3s;
+}
+.footer-links a:hover {
+  color: var(--primary-color);
+}
+
+/* --- MOBİL UYUMLULUK --- */
+@media (max-width: 768px) {
+  .main-nav {
+      display: none;
+      flex-direction: column;
+      width: 100%;
+      background-color: var(--surface-color);
+      position: absolute;
+      top: 100%; /* Header'ın bittiği yerden başla */
+      left: 0;
+      padding: 1rem 0;
+      box-shadow: var(--shadow);
+      text-align: center;
+  }
+  
+  .main-nav.active {
+      display: flex;
+  }
+
+  .main-nav ul {
+      flex-direction: column;
+      gap: 1.5rem;
+  }
+
+  .mobile-menu-toggle {
+      display: block; /* Hamburger menü ikonunu göster */
+  }
+
+  .hero h1 {
+      font-size: 2rem;
+  }
+
+  .footer .container {
+      flex-direction: column;
+      text-align: center;
+      gap: 1.5rem;
+  }
+  .footer-links a {
+      margin: 0 0.5rem;
+  }
+} 
